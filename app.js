@@ -6,7 +6,6 @@ import fs from "fs";
 const app = express();
 app.use(express.urlencoded({ extended: true }));
 
-// ---- state (single active job) ----
 let downloading = false;
 let currentProgress = 0;
 let childProcess = null;
@@ -139,14 +138,6 @@ app.post("/submit", async (req, res) => {
 			const s = line.toString().trim();
 			logs.push(s);
 			if (logs.length > 200) logs.shift();
-
-			const m =
-				s.match(/\[download\]\s+(\d+(?:\.\d+)?)%/) ||
-				s.match(/\s(\d+(?:\.\d+)?)%\s+of/i);
-			if (m) {
-				const pct = Math.max(0, Math.min(100, Number(m[1])));
-				if (!Number.isNaN(pct)) currentProgress = pct;
-			}
 		};
 
 		childProcess.stdout.on("data", handleLine);
@@ -168,6 +159,7 @@ app.post("/submit", async (req, res) => {
 						.readdirSync(downloadsDir)
 						.find((f) => f.endsWith(".mp3")) || "Untitled.mp3";
 				fileOutput = path.join(downloadsDir, track);
+				currentProgress = 100;
 				logs.push(`Saved: ${fileOutput}`);
 				finish(true);
 			} catch (err) {
