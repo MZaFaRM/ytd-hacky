@@ -1,0 +1,18 @@
+{
+	"type": "module",
+	"dependencies": {
+		"csv-parser": "^3.2.0",
+		"csv-writer": "^1.6.0",
+		"express": "^5.1.0",
+		"htm": "^3.1.1",
+		"nano-jsx": "^0.1.0",
+		"node-id3": "^0.2.9",
+		"progress-estimator": "^0.3.1",
+		"typescript": "^5.9.2",
+		"vhtml": "^2.2.0",
+		"youtube-dl-exec": "^3.0.23"
+	},
+	"devDependencies": {
+		"tsx": "^4.20.3"
+	}
+}
